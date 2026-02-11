@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>とてもしあわせ</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    background: radial-gradient(circle at top, #111 0%, #000 70%);
+    color: #ddd;
+    line-height: 1.9;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 720px;
+    padding: 20px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    letter-spacing: 0.3em;
+    color: #bbb;
+}
+
+.cold {
+    color: #9fb;
+    opacity: 0.8;
+}
+
+.eye {
+    color: #fff;
+    text-shadow: 0 0 8px #aaa;
+}
+
+.unstable {
+    letter-spacing: 0.2em;
+    animation: shake 2s infinite;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-1px); }
+    50% { transform: translateX(1px); }
+    75% { transform: translateX(-1px); }
+    100% { transform: translateX(0); }
+}
+
+.fade {
+    opacity: 0.6;
+}
+
+#jumpscare {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    color: #fff;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    z-index: 999;
+    animation: flash 0.2s infinite;
+}
+
+@keyframes flash {
+    0% { background: #000; }
+    50% { background: #fff; color:#000; }
+    100% { background: #000; }
+}
+
+#nursery {
+    display: none;
+    background: #faf6e8;
+    color: #333;
+    min-height: 100vh;
+    padding: 20px;
+    font-family: "Comic Sans MS", "Yu Gothic", sans-serif;
+}
+
+.drawing {
+    display: inline-block;
+    width: 90px;
+    height: 90px;
+    margin: 8px;
+    border: 3px solid #f66;
+    background: linear-gradient(45deg, #ff0, #f90, #f0f);
+    transform: rotate(calc(-10deg + 20deg * var(--r)));
+}
+
+.scribble {
+    font-size: 1.2rem;
+    color: #d33;
+}
+
+/* 追加：最終暗転画面 */
+
+#finalBlack {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    color: #b00000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 2.2rem;
+    letter-spacing: 0.2em;
+    z-index: 2000;
+    font-family: "Hiragino Mincho ProN", serif;
+    text-shadow: 0 0 12px #600;
+    animation: fadeInRed 2s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInRed {
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>👁 しろいこえ 👁</h1>
+
+    <p>
+        目を覚ましたとき、最初に感じたのは<strong class="cold">寒さ</strong>だった。
+        コンクリートの床は濡れていて、背中から冷気が染み込んでくる。
+    </p>
+
+    <p>
+        天井は見えない。灯りもない。
+        ただ、どこかで水滴が落ちる音だけが響いている。
+    </p>
+
+    <p>
+        手を動かそうとして、初めて気づいた。
+        拘束されているわけではない。
+        ——なのに、<span class="eye">動く気が起きなかった</span>。
+    </p>
+
+    <p>
+        視界が慣れてくるにつれ、周囲の輪郭が浮かび上がる。
+        それは「人」だった。
+        正確には、<strong>人だったもの</strong>。
+    </p>
+
+    <p class="fade">
+        倒れた身体。不自然な角度の首。
+        乾ききった血の色。
+        数を数えるのはやめた。
+    </p>
+
+    <p>
+        「落ち着いて。これは現実。夢じゃない」
+        そう、何度も頭の中で繰り返す。
+    </p>
+
+    <p>
+        そのとき、<span class="eye">声</span>がした。
+    </p>
+
+    <p class="unstable">
+        しろい こえ。<br>
+        やさしくて、ひくくて、<br>
+        すぐ ちかくに ある こえ。
+    </p>
+
+    <p>
+        耳ではなく、頭の奥に直接触れてくる感じ。
+        抵抗しようとした瞬間、
+        思考がゆっくりと沈んでいく。
+    </p>
+
+    <p class="unstable">
+        だいじょうぶ。<br>
+        かぞえて。<br>
+        ひとつ。ふたつ。みっつ。
+    </p>
+
+    <p>
+        数を数えるたび、寒さが遠のく。
+        代わりに、身体の境界が曖昧になる。
+    </p>
+
+    <p class="unstable fade">
+        ここは くらい。<br>
+        でも あんぜん。<br>
+        かんがえなくて いい。
+    </p>
+
+    <p class="unstable">
+        👁 みてる。<br>
+        👁 きいてる。<br>
+        👁 ここに いる。
+    </p>
+
+    <p style="margin-top:60px; text-align:center;">
+        <button onclick="triggerEnd()">続きを読む</button>
+    </p>
+</div>
+
+<div id="jumpscare">👁</div>
+
+<div id="nursery">
+    <h2>たのしい ばしょ</h2>
+
+    <div>
+        <div class="drawing" style="--r:0.1"></div>
+        <div class="drawing" style="--r:0.4"></div>
+        <div class="drawing" style="--r:0.7"></div>
+        <div class="drawing" style="--r:0.2"></div>
+        <div class="drawing" style="--r:0.9"></div>
+    </div>
+
+    <p class="scribble">ここは あんしん<br>ここは たのしい</p>
+    <p class="scribble">かんがえない</p>
+    <p class="scribble">かんがえない</p>
+    <p class="scribble">かんがえない</p>
+</div>
+
+<div id="finalBlack">
+    ꀤ꓄ꌗ ꌗꍏꎇꍟ,<br>
+    ꍟ꒦ꍟꋪꌩꂦꈤꍟ ꀤꌗ ꅐꍏ꓄ꏳꃅꀤꈤꁅ
+</div>
+
+<script>
+function triggerEnd() {
+    const jump = document.getElementById("jumpscare");
+    const nursery = document.getElementById("nursery");
+    const finalBlack = document.getElementById("finalBlack");
+
+    jump.style.display = "flex";
+
+    setTimeout(() => {
+        jump.style.display = "none";
+        document.querySelector(".container").style.display = "none";
+        nursery.style.display = "block";
+
+        setTimeout(() => {
+            nursery.style.display = "none";
+            finalBlack.style.display = "flex";
+        }, 3000);
+
+    }, 700);
+}
+</script>
+
+</body>
+</html>
